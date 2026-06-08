@@ -1,0 +1,212 @@
+{% extends "base_auth.html" %}
+
+{% block title %}
+Register | ATS Flow
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row min-vh-100 align-items-center justify-content-center">
+
+        <div class="col-xl-10">
+
+            <div class="auth-card">
+
+                <div class="row g-0 h-100">
+
+                    <!-- Left Branding Panel -->
+
+                    <div class="col-lg-5">
+
+                        <div class="auth-branding">
+
+                            {% include "accounts/partials/auth_branding.html" %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- Right Registration Form -->
+
+                    <div class="col-lg-7">
+
+                        <div class="auth-form-container">
+
+                            <div class="mb-4">
+
+                                <h2 class="fw-bold">
+                                    Create Account
+                                </h2>
+
+                                <p class="text-muted mb-0">
+                                    Join ATS Flow and start managing
+                                    recruitment workflows efficiently.
+                                </p>
+
+                            </div>
+
+                            {% if form.errors %}
+                                <div class="alert alert-danger">
+
+                                    Please correct the errors below.
+
+                                </div>
+                            {% endif %}
+
+                            <form method="post">
+
+                                {% csrf_token %}
+
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label class="form-label fw-semibold">
+                                            Username
+                                        </label>
+
+                                        {{ form.username }}
+
+                                        {% if form.username.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.username.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label class="form-label fw-semibold">
+                                            Email
+                                        </label>
+
+                                        {{ form.email }}
+
+                                        {% if form.email.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.email.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label class="form-label fw-semibold">
+                                            Role
+                                        </label>
+
+                                        {{ form.role }}
+
+                                        {% if form.role.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.role.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label class="form-label fw-semibold">
+                                            Phone Number
+                                        </label>
+
+                                        {{ form.phone_number }}
+
+                                        {% if form.phone_number.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.phone_number.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label class="form-label fw-semibold">
+                                            Password
+                                        </label>
+
+                                        {{ form.password1 }}
+
+                                        {% if form.password1.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.password1.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                    <div class="col-md-6 mb-4">
+
+                                        <label class="form-label fw-semibold">
+                                            Confirm Password
+                                        </label>
+
+                                        {{ form.password2 }}
+
+                                        {% if form.password2.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {{ form.password2.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary w-100">
+
+                                    Create Account
+
+                                </button>
+
+                            </form>
+
+                            <div class="text-center mt-4">
+
+                                <p class="text-muted">
+
+                                    Already have an account?
+
+                                    <a
+                                        href="{% url 'login' %}"
+                                        class="fw-semibold text-decoration-none">
+
+                                        Sign In
+
+                                    </a>
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

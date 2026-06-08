@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+
+<div class="col-lg-8">
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-white">
+
+            <h3 class="mb-0">
+                My Profile
+            </h3>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="text-center mb-4">
+
+                <div
+                    class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center"
+                    style="
+                        width: 90px;
+                        height: 90px;
+                        font-size: 2rem;
+                        font-weight: 700;
+                    ">
+
+                    {{ user_obj.username|first|upper }}
+
+                </div>
+
+                <h4 class="mt-3 mb-1">
+                    {{ user_obj.username }}
+                </h4>
+
+                <span class="badge bg-primary">
+
+                    {{ user_obj.get_role_display }}
+
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="text-muted small">
+                        Username
+                    </label>
+
+                    <div class="fw-semibold">
+                        {{ user_obj.username }}
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="text-muted small">
+                        Email
+                    </label>
+
+                    <div class="fw-semibold">
+                        {{ user_obj.email }}
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="text-muted small">
+                        Phone Number
+                    </label>
+
+                    <div class="fw-semibold">
+                        {{ user_obj.phone_number }}
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="text-muted small">
+                        Role
+                    </label>
+
+                    <div class="fw-semibold">
+                        {{ user_obj.get_role_display }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+{% endblock %}

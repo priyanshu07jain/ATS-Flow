@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}
+Companies
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+    <h2>My Companies</h2>
+
+    <a
+        href="{% url 'company-create' %}"
+        class="btn btn-primary">
+
+        Create Company
+
+    </a>
+
+</div>
+
+<div class="row">
+
+    {% for company in companies %}
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <h5>
+                        {{ company.name }}
+                    </h5>
+
+                    <p>
+                        {{ company.description|truncatewords:15 }}
+                    </p>
+
+                    <a
+                        href="{% url 'company-detail' company.pk %}"
+                        class="btn btn-outline-primary">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>No companies found.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

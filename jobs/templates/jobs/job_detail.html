@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ job.title }}
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow border-0">
+
+
+<div class="card-header bg-white">
+
+    <h3 class="mb-0">
+        {{ job.title }}
+    </h3>
+
+</div>
+
+<div class="card-body">
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <p>
+                <strong>Company:</strong>
+                {{ job.company.name }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ job.location }}
+            </p>
+
+            <p>
+                <strong>Work Mode:</strong>
+                {{ job.get_work_mode_display }}
+            </p>
+
+            <p>
+                <strong>Employment Type:</strong>
+                {{ job.get_employment_type_display }}
+            </p>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <p>
+                <strong>Experience:</strong>
+                {{ job.experience_min }}
+                -
+                {{ job.experience_max }}
+                Years
+            </p>
+
+            <p>
+                <strong>Salary:</strong>
+                ₹{{ job.salary_min }}
+                -
+                ₹{{ job.salary_max }}
+            </p>
+
+            <p>
+                <strong>Application Deadline:</strong>
+                {{ job.application_deadline }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h5 class="mb-3">
+        Job Description
+    </h5>
+
+    <div class="mb-4">
+        {{ job.description|linebreaks }}
+    </div>
+
+    <h5 class="mb-3">
+        Requirements
+    </h5>
+
+    <div class="mb-4">
+        {{ job.requirements|linebreaks }}
+    </div>
+
+    <hr>
+
+    {% if user.role == user.Role.CANDIDATE %}
+
+        <a
+            href="{% url 'job-apply' job.slug %}"
+            class="btn btn-success">
+
+            Apply Now
+
+        </a>
+
+    {% elif user.role == user.Role.RECRUITER %}
+
+        {% if job.company.owner == user %}
+
+            <a
+                href="{% url 'job-update' job.slug %}"
+                class="btn btn-warning">
+
+                Edit Job
+
+            </a>
+
+            <a
+                href="{% url 'job-delete' job.slug %}"
+                class="btn btn-danger">
+
+                Delete Job
+
+            </a>
+
+        {% endif %}
+
+    {% endif %}
+
+    <a
+        href="{% url 'job-list' %}"
+        class="btn btn-secondary">
+
+        Back
+
+    </a>
+
+</div>
+
+
+</div>
+
+{% endblock %}

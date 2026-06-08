@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}
+Application Review
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow border-0">
+
+    <div class="card-header">
+
+        <h3>
+            Candidate Review
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <h5>
+            Candidate Information
+        </h5>
+
+        <p>
+            <strong>Username:</strong>
+            {{ application.candidate.username }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ application.candidate.email }}
+        </p>
+
+        <hr>
+
+        <h5>
+            Job Applied For
+        </h5>
+
+        <p>
+            {{ application.job.title }}
+        </p>
+
+        <hr>
+
+        <h5>
+            Current Status
+        </h5>
+
+        <p>
+            {{ application.get_status_display }}
+        </p>
+
+        <hr>
+
+        <h5>
+            Resume
+        </h5>
+
+        <a
+            href="{{ application.resume.url }}"
+            target="_blank"
+            class="btn btn-outline-primary">
+
+            View Resume
+
+        </a>
+
+        <hr>
+
+        <h5>
+            Cover Letter
+        </h5>
+        <h5 class="mt-4">
+    Interview History
+</h5>
+
+{% for interview in application.interviews.all %}
+
+    <div class="card mb-2">
+
+        <div class="card-body">
+
+            <strong>
+                Round {{ interview.round_number }}
+            </strong>
+
+            -
+            {{ interview.round_name }}
+
+            <br>
+
+            <small class="text-muted">
+
+                {{ interview.scheduled_at }}
+
+            </small>
+
+            <br>
+
+            Status:
+
+            <span class="badge bg-secondary">
+
+                {{ interview.get_result_display }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+{% empty %}
+
+    <p>
+        No interviews scheduled yet.
+    </p>
+
+{% endfor %}
+
+
+        <div class="border rounded p-3">
+
+            {{ application.cover_letter|default:"No cover letter submitted." }}
+
+        </div>
+
+        <div class="mt-4">
+           <a
+    href="{% url 'interview-create' application.pk %}"
+    class="btn btn-success">
+
+    Schedule Interview
+
+</a>
+            <a
+                href="{% url 'application-update' application.pk %}"
+                class="btn btn-warning">
+
+                Update Status
+
+            </a>
+
+            <a
+                href="{% url 'recruiter-applications' %}"
+                class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ company.name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header">
+
+        <h3>{{ company.name }}</h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            <strong>Description:</strong>
+            {{ company.description }}
+        </p>
+
+        <p>
+            <strong>Website:</strong>
+            {{ company.website }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ company.email }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ company.phone }}
+        </p>
+        <a
+    href="{% url 'company-update' company.pk %}"
+    class="btn btn-warning">
+
+    Edit
+
+</a>
+
+<a
+    href="{% url 'company-delete' company.pk %}"
+    class="btn btn-danger">
+
+    Delete
+
+</a>
+
+    </div>
+    
+
+</div>
+
+
+{% endblock %}
+

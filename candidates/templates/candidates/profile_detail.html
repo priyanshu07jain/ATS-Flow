@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}
+Candidate Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-white">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <h3 class="mb-0">
+
+                        Candidate Profile
+
+                    </h3>
+
+                    <a
+                        href="{% url 'candidate-profile-edit' %}"
+                        class="btn btn-primary">
+
+                        Edit Profile
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <h4>
+                    {{ user.username }}
+                </h4>
+
+                <p class="text-muted">
+
+                    {{ profile.headline|default:"No headline added yet" }}
+
+                </p>
+
+                <hr>
+
+                <div class="mb-4">
+
+                    <h5>
+                        Skills
+                    </h5>
+
+                    <p>
+
+                        {{ profile.skills|default:"Not provided" }}
+
+                    </p>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <h5>
+                        Experience
+                    </h5>
+
+                    <p>
+
+                        {{ profile.experience_years }}
+                        Years
+
+                    </p>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <h5>
+                        Education
+                    </h5>
+
+                    <p>
+
+                        {{ profile.education|default:"Not provided" }}
+
+                    </p>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <h5>
+                        LinkedIn
+                    </h5>
+
+                    {% if profile.linkedin_url %}
+
+                        <a
+                            href="{{ profile.linkedin_url }}"
+                            target="_blank">
+
+                            {{ profile.linkedin_url }}
+
+                        </a>
+
+                    {% else %}
+
+                        <p>
+                            Not provided
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="mb-4">
+
+                    <h5>
+                        GitHub
+                    </h5>
+
+                    {% if profile.github_url %}
+
+                        <a
+                            href="{{ profile.github_url }}"
+                            target="_blank">
+
+                            {{ profile.github_url }}
+
+                        </a>
+
+                    {% else %}
+
+                        <p>
+                            Not provided
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="mb-4">
+
+                    <h5>
+                        Portfolio
+                    </h5>
+
+                    {% if profile.portfolio_url %}
+
+                        <a
+                            href="{{ profile.portfolio_url }}"
+                            target="_blank">
+
+                            {{ profile.portfolio_url }}
+
+                        </a>
+
+                    {% else %}
+
+                        <p>
+                            Not provided
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <div>
+
+                    <h5>
+                        Resume
+                    </h5>
+
+                    {% if profile.current_resume %}
+
+                        <a
+                            href="{{ profile.current_resume.url }}"
+                            target="_blank"
+                            class="btn btn-outline-primary">
+
+                            View Resume
+
+                        </a>
+
+                    {% else %}
+
+                        <p>
+                            No resume uploaded.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

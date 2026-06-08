@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}
+Schedule Interview
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-white">
+
+                <h3 class="mb-0">
+                    Schedule Interview
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button
+                        type="submit"
+                        class="btn btn-success">
+
+                        Schedule Interview
+
+                    </button>
+
+                    <a
+                        href="{% url 'recruiter-applications' %}"
+                        class="btn btn-secondary">
+
+                        Cancel
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
